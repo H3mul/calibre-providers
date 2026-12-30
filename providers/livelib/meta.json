@@ -1,0 +1,13 @@
+{
+  "name": "LiveLib",
+  "description": "Issues of Russian magazines (Дилетант), recognised from their file names",
+  "languages": ["ru"],
+  "regions": ["RU"],
+  "author": "H3mul",
+  "homepage": "https://www.livelib.ru",
+  "version": "1.0.0",
+  "api_version": 1,
+  "min_cwa": "5.0.0",
+  "broken": false,
+  "broken_reason": ""
+}

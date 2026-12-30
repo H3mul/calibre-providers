@@ -1,0 +1,31 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        catalog:
+          - new-usemame/Calibre-Web-NextGen/v4.1.118 # the version in H3mul/containers
+          - crocodilestick/Calibre-Web-Automated/v5.0.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pytest requests requests-mock
+      - run: |
+          curl -fsSLo /tmp/Metadata.py "https://raw.githubusercontent.com/${{ matrix.catalog }}/cps/services/Metadata.py"
+          scripts/make_stub.sh /tmp/Metadata.py /tmp/stub
+          for provider in providers/*/; do
+            PYTHONPATH="/tmp/stub:$provider" python -m pytest -q "$provider"
+          done
